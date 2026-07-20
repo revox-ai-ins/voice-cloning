@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: revox-voice-clone-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.4
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: REVOX_API_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: MAX_UPLOAD_MB
+        value: "25"
